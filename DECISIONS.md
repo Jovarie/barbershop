@@ -34,3 +34,16 @@
 | 25 Nov 2026 | make_booking() and cancel_booking() shared by web and API | Duplicate logic in each route | Business rules live in one place, so they can't drift apart |
 | 25 Nov 2026 | 404 (not 403) for other users' bookings | 403 Forbidden | Doesn't reveal which booking ids exist |
 | 26 Nov 2026 | GitHub Actions runs tests + coverage on every push and PR | Run tests by hand only; Jenkins | Free for this repo and lives next to the code; catches breakages before they reach main; no secrets needed because tests use SQLite, mongomock and a fake Firebase |
+| 26 Nov 2026 | Google App Engine (standard, Python 3.12) in europe-west2 London | Cloud Run, Render, a VM | Taught in lab 7; PaaS so no servers to patch; HTTPS and scaling built in; same region as the Neon database to keep it fast; UK data location |
+| 26 Nov 2026 | max_instances 1, F1 instance, budget alert at £5 | Default autoscaling | Stays in the free tier and can't run up a bill; enough for a small shop |
+| 26 Nov 2026 | Secrets in git-ignored secrets.yaml generated from .env | Values in app.yaml; Secret Manager | Nothing secret in GitHub; generated so no typos; Secret Manager is the upgrade path for a real business |
+| 26 Nov 2026 | No Firebase key file in production: App Engine's service account via Application Default Credentials | Upload serviceAccountKey.json | A leaked key would give full Firebase access; the built-in identity can't be copied |
+| 26 Nov 2026 | secure: always and secure cookies in production | Allow http | Login cookies and booking data are always encrypted in transit |
+| 26 Nov 2026 | gunicorn in production | flask run | Flask's server is for development only; gunicorn is a production WSGI server (lab 7) |
+| 26 Nov 2026 | TZ=Europe/London on the server | Server default UTC | Booking times stay correct when the clocks change in March |
+| 26 Nov 2026 | Cloud Run functions (gen2, Python 3.12) for emails and reminders, in europe-west2 | Send email inside the Flask app; a cron route on App Engine | Taught in lab 8; email and scheduled work run separately from the web app and scale to zero; one function is reused by both the app and the reminders |
+| 26 Nov 2026 | Brevo transactional email API | SendGrid, Mailgun, Resend, Gmail SMTP | Free plan of 300 emails a day with no card; can send from a verified ordinary address without owning a domain; simple JSON REST API |
+| 26 Nov 2026 | Cloud Scheduler runs send-reminders at 18:00 UK time | App Engine cron; a timer inside the app | Managed and reliable; visible in the console; free for up to 3 jobs; the app doesn't need to be awake |
+| 26 Nov 2026 | Functions protected by a shared secret header (constant-time compare) | IAM-only invocation with ID tokens; no protection | Stops strangers using the function to send spam; simple for the app and Scheduler to send; IAM tokens are the upgrade path |
+| 26 Nov 2026 | An email failure never blocks a booking (5 s timeout, warning logged) | Fail the booking if the email fails | The booking in the database is what matters; the customer can always see it in My bookings |
+| 26 Nov 2026 | send-reminders reads Neon directly with a read-only query | Call the app's REST API | Fewer moving parts; works even when the app is scaled to zero |
