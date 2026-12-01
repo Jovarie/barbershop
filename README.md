@@ -30,7 +30,7 @@ Built for the Systems Development unit with Python and Flask, deployed on Google
 | Email API | Brevo transactional email API | Free tier, no domain needed |
 | CI | GitHub Actions runs the tests on every push and pull request | Catches breakages before merging |
 
-Every choice, with the alternatives considered, is in [DECISIONS.md](DECISIONS.md). The data design is in [docs/data-design.md](docs/data-design.md).
+Every choice, with the alternatives considered, is in [DECISIONS.md](DECISIONS.md). The data design is in [docs/data-design.md](docs/data-design.md). Diagrams of the architecture and database are in [docs/architecture.md](docs/architecture.md).
 
 ## Project layout
 
